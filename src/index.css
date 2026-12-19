@@ -1,0 +1,247 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+
+  --color-obsidian: #0c0614;
+  --color-plum-deep: #140921;
+  --color-plum-surface: #1e0f31;
+  --color-plum-muted: #2a1642;
+  --color-gold-bright: #f5df98;
+  --color-gold: #dfba5b;
+  --color-gold-deep: #a97c29;
+  --color-ivory: #f7f0e2;
+  --color-ivory-muted: #cbbec9;
+  --color-rose-petal: #c86d84;
+}
+
+@layer base {
+  html {
+    background-color: #0c0614;
+    color: #f7f0e2;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+      radial-gradient(ellipse 80% 55% at 50% 10%, rgba(78, 34, 112, 0.34), transparent 72%),
+      radial-gradient(ellipse 65% 45% at 85% 80%, rgba(169, 124, 41, 0.12), transparent 68%),
+      radial-gradient(ellipse 55% 45% at 15% 75%, rgba(130, 52, 92, 0.15), transparent 66%),
+      #0c0614;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+}
+
+/* Custom hairline gold button sheen */
+.gold-text {
+  background: linear-gradient(135deg, #fff3c7 0%, #e6c15f 42%, #b88a2e 78%, #f6e1a2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-rule {
+  background: linear-gradient(90deg, transparent, rgba(223, 186, 91, 0.72), transparent);
+}
+
+.gold-btn {
+  background: linear-gradient(135deg, #f3d988 0%, #cfa443 52%, #a87b26 100%);
+  color: #160a1f;
+  box-shadow: 0 10px 30px -10px rgba(223, 186, 91, 0.52);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gold-btn:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 36px -10px rgba(245, 223, 152, 0.62);
+}
+
+.gold-btn:active {
+  transform: translateY(0px) scale(0.99);
+}
+
+.gold-outline-btn {
+  border: 1px solid rgba(223, 186, 91, 0.45);
+  background: rgba(24, 12, 38, 0.68);
+  color: #f7e6b8;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gold-outline-btn:hover {
+  border-color: rgba(245, 223, 152, 0.85);
+  background: rgba(38, 19, 58, 0.82);
+  transform: translateY(-1px);
+}
+
+/* Custom subtle range slider for audio controls */
+input[type="range"].gold-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].gold-slider::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 9999px;
+  background: rgba(245, 223, 152, 0.22);
+}
+
+input[type="range"].gold-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  background: #f3d988;
+  margin-top: -4px;
+  box-shadow: 0 0 8px rgba(243, 217, 136, 0.6);
+  transition: transform 160ms ease;
+}
+
+input[type="range"].gold-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+input[type="range"].gold-slider::-moz-range-track {
+  height: 3px;
+  border-radius: 9999px;
+  background: rgba(245, 223, 152, 0.22);
+}
+
+input[type="range"].gold-slider::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  border: none;
+  background: #f3d988;
+  box-shadow: 0 0 8px rgba(243, 217, 136, 0.6);
+}
+
+/* Music equalizer bars (only visible/animating while music plays) */
+@keyframes eq-bounce {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: eq-bounce 950ms ease-in-out infinite;
+}
+
+/* Soft ambient float for hidden discovery emblems */
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(4deg);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentle-float 5.2s ease-in-out infinite;
+}
+
+/* Golden rays reveal sweep */
+@keyframes light-ray-rotate {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.06);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+.animate-light-rays {
+  animation: light-ray-rotate 32s linear infinite;
+}
+
+/* Wax seal subtle shimmer */
+@keyframes sheen-slide {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.sheen-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 244, 206, 0.28),
+    transparent
+  );
+  transform: translateX(-120%) skewX(-18deg);
+  animation: sheen-slide 4.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* 3D envelope helpers */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+@keyframes fade-up-soft {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up-soft 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .animate-gentle-float,
+  .animate-light-rays,
+  .sheen-sweep::after,
+  .eq-bar {
+    animation: none !important;
+  }
+
+  * {
+    scroll-behavior: auto !important;
+  }
+}

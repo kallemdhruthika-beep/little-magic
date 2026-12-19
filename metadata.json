@@ -1,0 +1,6 @@
+{
+  "name": "A Little Magic Awaits",
+  "description": "An exclusive cinematic birthday surprise for Sai Vamshitha Ma'am, created with respect and gratitude by Dhruthika.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
